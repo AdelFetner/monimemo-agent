@@ -5,17 +5,23 @@
   </picture>
 </p>
 
-<p align="center">Turn your AI coding agent into a teacher that remembers you.</p>
+<p align="center"><strong>An AI teacher that remembers you.</strong><br>Turns Claude Code, Codex or Cursor into a tutor for any topic, with short lessons and Anki flashcards.</p>
 
-Tell it what you want to learn and why. It builds short lessons at your level, makes Anki flashcards from each one, and checks what stuck before teaching you more.
+You save links, PDFs and notes about something you want to learn, and a month later you remember very little of it. Monimemo fixes that part: tell it what you want to learn and why, and it teaches you in short lessons, turns each one into flashcards, and checks what stuck before moving on.
+
+I use it for HTTP status codes with my students, dialing in a new coffee bean and making Italian pizza.
+
+## How a session goes
+
+1. **Mission.** It asks why you want to learn this and how you want to be taught (warm, formal, Socratic, your language).
+2. **Sources.** It searches for high-trust material instead of relying on what the model remembers.
+3. **Lesson.** One idea, 6 to 7 minutes, with a quiz that explains every answer.
+4. **Flashcards.** Each lesson adds cards to the topic's own Anki deck, so spaced repetition does its job.
+5. **Review.** Next session, it reads your Anki stats and goes back to what didn't stick.
 
 ## Features
 
 - **Any topic, any agent.** Works with Claude Code, opencode, Codex CLI, Gemini CLI, Cursor and VS Code out of the box.
-- **Interviews you first.** Asks why you're learning and how you want to be taught (warm, formal, Socratic, your language).
-- **Trusted sources.** Searches for high-trust material instead of relying on what the model remembers.
-- **Short lessons.** One idea per lesson, 6 to 7 minutes, with a quiz that explains every answer.
-- **Spaced repetition.** Each lesson adds flashcards to its own Anki deck. Next session, the teacher reads your Anki stats and revisits what didn't stick.
 - **Plain files, local.** Mission, lessons and notes are text files in `topics/<topic>/`. No database. `topics/` is git-ignored, so your learning stays private.
 - **A hub to read it all.** A local, read-only Next.js app for your topics, lessons, quizzes and review stats.
 
@@ -28,8 +34,8 @@ You need:
 - An AI coding agent
 
 ```bash
-git clone https://github.com/AdelFetner/Monimemo.git
-cd Monimemo/hub && npm install && npm run dev   # hub at http://localhost:3000
+git clone https://github.com/AdelFetner/monimemo-agent.git
+cd monimemo-agent/hub && npm install && npm run dev   # hub at http://localhost:3000
 ```
 
 ## Use
@@ -37,7 +43,7 @@ cd Monimemo/hub && npm install && npm run dev   # hub at http://localhost:3000
 Keep Anki and the hub open. In another terminal, create a folder per topic and start your agent there:
 
 ```bash
-cd Monimemo
+cd monimemo-agent
 mkdir -p topics/http-status-codes && cd topics/http-status-codes
 claude            # or opencode, codex, gemini...
 ```
